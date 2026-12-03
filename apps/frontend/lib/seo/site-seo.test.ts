@@ -76,6 +76,17 @@ describe("page metadata", () => {
     expect(new Set(descriptions).size).toBe(descriptions.length);
   });
 
+  it.each([
+    ["/", homeMetadata],
+    ["/projects", projectsMetadata],
+    ["/site-architecture", architectureMetadata],
+  ] as const)("%s has a matching social description of at most 125 chars", (_route, meta) => {
+    const og = meta.openGraph?.description ?? "";
+    expect(og.length).toBeGreaterThanOrEqual(50);
+    expect(og.length).toBeLessThanOrEqual(125);
+    expect(meta.twitter?.description).toBe(og);
+  });
+
   it("keeps the 404 page out of the index", () => {
     expect(notFoundMetadata.robots).toMatchObject({ index: false });
   });
