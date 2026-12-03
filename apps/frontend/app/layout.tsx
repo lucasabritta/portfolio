@@ -5,10 +5,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Observability } from "@/app/_shell/observability";
 import { AnalyticsClickCapture } from "@/app/_shell/analytics-click-capture";
 import { AnalyticsShell } from "@/app/_shell/analytics-shell";
+import { buildRootMetadata } from "@/lib/seo/site-seo";
 import { buildSiteChromeProps } from "@/lib/site/site-chrome-props";
 import { queryParamsInlineBootstrapScript } from "@/lib/analytics/query-params-inline-script";
 import { themeInlineBootstrapScript } from "@/lib/theme/theme-inline-script";
-import { siteMetadata } from "@/app/_shell/layout.metadata";
 import { SiteChromeClient } from "@/app/_shell/site-chrome-client";
 import { ThemeProvider } from "@/app/_shell/theme-provider";
 import "@portfolio/storybook/globals.css";
@@ -24,22 +24,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const rootTitleDefault =
-  typeof siteMetadata.title === "string"
-    ? siteMetadata.title
-    : "Lucas Abritta | Senior Software Engineer · Tech Lead";
-
 export const metadata: Metadata = {
-  description: siteMetadata.description,
+  ...buildRootMetadata(),
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "32x32" },
     ],
-  },
-  title: {
-    default: rootTitleDefault,
-    template: "%s | Lucas Abritta",
   },
 };
 
