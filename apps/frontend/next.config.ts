@@ -6,6 +6,15 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@portfolio/resume-content", "@portfolio/storybook"],
   outputFileTracingRoot: path.join(__dirname, "../.."),
   skipTrailingSlashRedirect: true,
+  async headers() {
+    return [
+      {
+        // Static Storybook build: reachable via links, but kept out of search indexes.
+        source: "/storybook/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [

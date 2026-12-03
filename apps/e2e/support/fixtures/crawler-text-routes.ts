@@ -2,7 +2,7 @@ export const CRAWLER_TEXT_ROUTES = [
   {
     path: "/sitemap.xml",
     contentType: /application\/xml|text\/xml/i,
-    expectedContent: [/\/llms\.txt/, /\/projects\.txt/, /\/resume\.txt/],
+    expectedContent: [/<loc>[^<]+\/projects<\/loc>/, /<loc>[^<]+\/site-architecture<\/loc>/],
   },
   {
     path: "/robots.txt",

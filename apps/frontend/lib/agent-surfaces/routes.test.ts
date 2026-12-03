@@ -48,29 +48,36 @@ describe("agent text routes", () => {
 });
 
 describe("crawler discovery routes", () => {
-  it("exposes sitemap location in robots.txt metadata", () => {
+  it("allows crawlers (AI included) in production, except Storybook and the analytics proxy", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://portfolio.example");
+    vi.stubEnv("VERCEL_ENV", "production");
 
-    expect(robots()).toMatchObject({
-      rules: { userAgent: "*", allow: "/" },
+    expect(robots()).toEqual({
+      rules: { userAgent: "*", allow: "/", disallow: ["/storybook/", "/ingest/"] },
       sitemap: "https://portfolio.example/sitemap.xml",
       host: "https://portfolio.example",
     });
   });
 
-  it("includes agent text surfaces in the sitemap", () => {
+  it.each(["preview", "development", ""])("disallows everything when VERCEL_ENV=%j", (env) => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://portfolio.example");
+    vi.stubEnv("VERCEL_ENV", env);
+
+    expect(robots().rules).toEqual({ userAgent: "*", disallow: "/" });
+  });
+
+  it("lists only HTML pages in the sitemap, each with lastModified", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://portfolio.example");
 
-    const urls = sitemap().map((entry) => entry.url);
+    const entries = sitemap();
 
-    expect(urls).toEqual(
-      expect.arrayContaining([
-        "https://portfolio.example/",
-        "https://portfolio.example/site-architecture",
-        "https://portfolio.example/llms.txt",
-        "https://portfolio.example/resume.txt",
-        "https://portfolio.example/projects.txt",
-      ]),
-    );
+    expect(entries.map((entry) => entry.url)).toEqual([
+      "https://portfolio.example/",
+      "https://portfolio.example/projects",
+      "https://portfolio.example/site-architecture",
+    ]);
+    for (const entry of entries) {
+      expect(entry.lastModified).toBeInstanceOf(Date);
+    }
   });
 });

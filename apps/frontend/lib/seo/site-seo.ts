@@ -1,0 +1,109 @@
+import type { Metadata } from "next";
+
+import { resumeData } from "@portfolio/resume-content";
+
+import { getSiteOrigin } from "@/lib/agent-surfaces/site-url";
+import { siteProfile } from "@/lib/site/site-profile";
+
+export const SITE_NAME = resumeData.name;
+
+export const SITE_DEFAULT_TITLE = `${resumeData.name} | ${resumeData.role}`;
+
+export const SITE_DEFAULT_DESCRIPTION =
+  "Lucas Abritta is a Senior Software Engineer and Tech Lead in Spain: startup engineering, platform reliability, and hands-on delivery from seed to scale.";
+
+/** Plain-text agent surfaces advertised from every HTML page via `<link rel="alternate">`. */
+const TEXT_ALTERNATES = { "text/plain": "/llms.txt" } as const;
+
+const [firstName = resumeData.name, ...lastNameParts] = resumeData.name.split(" ");
+
+/** Shared `og:type=profile` fields; restated per page because Next merges `openGraph` shallowly. */
+const PROFILE_OPEN_GRAPH = {
+  type: "profile",
+  siteName: resumeData.name,
+  locale: "en_US",
+  firstName,
+  lastName: lastNameParts.join(" "),
+  username: siteProfile.githubProfileUrl.split("/").pop(),
+} as const;
+
+/**
+ * True only for the Vercel production deployment. Preview deploys, local dev, and CI builds
+ * are treated as non-production so they never get indexed alongside the canonical site.
+ */
+export function isProductionDeploy(): boolean {
+  return process.env.VERCEL_ENV === "production";
+}
+
+export function buildRootMetadata(): Metadata {
+  const indexable = isProductionDeploy();
+
+  return {
+    metadataBase: new URL(getSiteOrigin()),
+    title: {
+      default: SITE_DEFAULT_TITLE,
+      template: `%s | ${SITE_NAME}`,
+    },
+    description: SITE_DEFAULT_DESCRIPTION,
+    applicationName: SITE_NAME,
+    authors: [{ name: resumeData.name, url: "/" }],
+    creator: resumeData.name,
+    keywords: [resumeData.name, "Senior Software Engineer", "Tech Lead", ...resumeData.techStack],
+    formatDetection: { telephone: false },
+    alternates: { types: TEXT_ALTERNATES },
+    openGraph: {
+      ...PROFILE_OPEN_GRAPH,
+      title: SITE_DEFAULT_TITLE,
+      description: SITE_DEFAULT_DESCRIPTION,
+      url: "/",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: SITE_DEFAULT_TITLE,
+      description: SITE_DEFAULT_DESCRIPTION,
+    },
+    robots: indexable
+      ? { index: true, follow: true }
+      : { index: false, follow: false, googleBot: { index: false, follow: false } },
+  };
+}
+
+type PageMetadataInput = {
+  /** Route path, used for the canonical and `og:url` (e.g. `/projects`). */
+  path: string;
+  /** Short page title; the root template appends the site name. */
+  title: string;
+  description: string;
+  /** Use the title verbatim (skip the root template), e.g. for the home page. */
+  absoluteTitle?: boolean;
+};
+
+/**
+ * Per-page metadata. Next.js merges `openGraph`, `twitter`, and `alternates` shallowly, so each
+ * page restates the shared fields it would otherwise lose from the root layout.
+ */
+export function buildPageMetadata({
+  path,
+  title,
+  description,
+  absoluteTitle = false,
+}: PageMetadataInput): Metadata {
+  const resolvedTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: { canonical: path, types: TEXT_ALTERNATES },
+    openGraph: {
+      ...PROFILE_OPEN_GRAPH,
+      title: resolvedTitle,
+      description,
+      url: path,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: resolvedTitle,
+      description,
+    },
+  };
+}
