@@ -52,6 +52,7 @@ export function homeLeadHeroFromHomePageProps(props: HomePageProps): HomeLeadHer
   return {
     name: props.name,
     roleEyebrow: props.role,
+    answerLead: `${props.name} is a ${props.role} based in ${props.location}.`,
     positioningLead: SYNTH_HOME_POSITIONING,
     contactHref: "#contact-heading",
     projectsHref: "/projects",

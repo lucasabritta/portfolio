@@ -8,6 +8,7 @@ import type {
 
 import { GOOGLE_PLAY_HOST, PROJECT_URLS, type ResumeData } from "@portfolio/resume-content";
 
+import { buildAnswerLead } from "./quick-facts";
 import { siteProfile } from "./site-profile";
 
 /** Anchor for the in-page résumé details block. */
@@ -130,6 +131,7 @@ export function buildHomeMarketing(resume: ResumeData): HomeMarketingBlocks {
     homeLeadHero: {
       name: resume.name,
       roleEyebrow: resume.role,
+      answerLead: buildAnswerLead(resume),
       positioningLead: HOME_POSITIONING_LEAD,
       contactHref: "#contact-heading",
       projectsHref: "/projects",

@@ -57,6 +57,14 @@ describe("agent text formatters", () => {
     expect(text).toContain("https://portfolio.example/llms-full.txt");
   });
 
+  it("leads with an answer sentence and mirrors the home Quick facts", () => {
+    const text = buildLlmsText(LLMS_INPUT);
+
+    expect(text).toContain(`${resumeData.name} is a `);
+    expect(text).toContain("## Quick facts");
+    expect(text).toContain(`- Based in: ${resumeData.location}`);
+  });
+
   it("lists each contact link once", () => {
     const text = buildLlmsText(LLMS_INPUT);
     const email = `mailto:${resumeData.email}`;

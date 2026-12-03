@@ -41,6 +41,14 @@
   }
 }
 
+.answerLead {
+  color: var(--muted);
+  font-size: var(--text-size-body-md);
+  line-height: var(--text-line-height-reading-xl);
+  margin: 0;
+  max-width: var(--layout-lead-max);
+}
+
 .positioning {
   color: var(--foreground);
   font-size: var(--text-size-body-md-plus);
