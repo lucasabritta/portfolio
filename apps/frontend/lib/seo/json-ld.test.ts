@@ -83,7 +83,8 @@ describe("projects JSON-LD", () => {
       operatingSystem: "Android",
       applicationCategory: "GameApplication",
       installUrl: PROJECT_URLS.echoesMissingCatPlayStore,
-      author: { "@id": personId(ORIGIN) },
+      offers: { "@type": "Offer", price: "0" },
+      author: { "@type": "Person", "@id": personId(ORIGIN), name: "Lucas Abritta" },
     });
   });
 
@@ -108,7 +109,8 @@ describe("site architecture JSON-LD", () => {
     expect(byType(graph, "TechArticle")).toMatchObject({
       headline: "Site architecture",
       url: `${ORIGIN}/site-architecture`,
-      author: { "@id": personId(ORIGIN) },
+      author: { "@type": "Person", "@id": personId(ORIGIN), name: "Lucas Abritta" },
+      publisher: { "@type": "Person", name: "Lucas Abritta" },
     });
   });
 });

@@ -1,4 +1,4 @@
-import { PROJECT_URLS, type ResumeData } from "@portfolio/resume-content";
+import { PROJECT_URLS, resumeData, type ResumeData } from "@portfolio/resume-content";
 import type { BuildPageViewProps } from "@portfolio/storybook/build-page";
 import type { ProjectsPageViewProps } from "@portfolio/storybook/projects-page";
 
@@ -21,7 +21,16 @@ const abs = (pathOrUrl: string, origin: string) => new URL(pathOrUrl, origin).to
 export const personId = (origin: string) => abs("/#person", origin);
 export const websiteId = (origin: string) => abs("/#website", origin);
 
-const personRef = (origin: string) => ({ "@id": personId(origin) });
+/**
+ * Reference to the Person node. Google's Rich Results Test does not resolve `@id`s across the
+ * graph for author/publisher, so the reference also carries `@type`, `name`, and `url`.
+ */
+const personRef = (origin: string) => ({
+  "@type": "Person",
+  "@id": personId(origin),
+  name: resumeData.name,
+  url: abs("/", origin),
+});
 
 function mediumProfileUrl(): string | undefined {
   const match = /^https:\/\/medium\.com\/@[^/]+/.exec(PROJECT_URLS.echoesMissingCatMediumArticle);
@@ -104,12 +113,20 @@ export function buildProjectsJsonLd(projects: ProjectsPageViewProps, origin: str
     ...(flagship.imageSrc ? { image: abs(flagship.imageSrc, origin) } : {}),
     author: personRef(origin),
     keywords: flagship.stack.join(", "),
-    ...(storeLink ? { installUrl: storeLink.href, sameAs: [storeLink.href] } : {}),
+    ...(storeLink
+      ? {
+          installUrl: storeLink.href,
+          sameAs: [storeLink.href],
+          // The game is free on Google Play.
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: storeLink.href },
+        }
+      : {}),
     subjectOf: flagship.links
       .filter((link) => link !== storeLink)
       .map((link) => ({
         "@type": "Article",
         name: link.label,
+        headline: link.label,
         url: link.href,
         author: personRef(origin),
       })),
