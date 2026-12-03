@@ -14,19 +14,14 @@ import type { ResumeExperienceEntry } from "./types";
  */
 
 describe("resumeData — top-level required fields", () => {
-  it.each([
-    ["name"],
-    ["role"],
-    ["location"],
-    ["phone"],
-    ["email"],
-    ["linkedin"],
-    ["summary"],
-  ] as const)("has a non-empty %s", (field) => {
-    const value = resumeData[field];
-    expect(typeof value).toBe("string");
-    expect(value.trim().length).toBeGreaterThan(0);
-  });
+  it.each([["name"], ["role"], ["location"], ["email"], ["linkedin"], ["summary"]] as const)(
+    "has a non-empty %s",
+    (field) => {
+      const value = resumeData[field];
+      expect(typeof value).toBe("string");
+      expect(value.trim().length).toBeGreaterThan(0);
+    },
+  );
 
   it("has a syntactically valid email", () => {
     expect(resumeData.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
@@ -107,5 +102,14 @@ describe("resumeData — list invariants", () => {
       expect(typeof certification).toBe("string");
       expect(certification.trim().length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("resumeData — privacy", () => {
+  it("never publishes a phone number", () => {
+    const serialized = JSON.stringify(resumeData);
+    expect(Object.keys(resumeData)).not.toContain("phone");
+    expect(serialized).not.toMatch(/tel:/i);
+    expect(serialized).not.toMatch(/\+\d[\d\s().-]{7,}\d/);
   });
 });

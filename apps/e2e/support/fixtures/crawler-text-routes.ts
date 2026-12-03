@@ -15,6 +15,11 @@ export const CRAWLER_TEXT_ROUTES = [
     expectedContent: [/\/resume\.txt/, /\/projects\.txt/],
   },
   {
+    path: "/llms-full.txt",
+    contentType: /text\/plain/i,
+    expectedContent: [/## Work History/i, /Echoes of the missing cat/i],
+  },
+  {
     path: "/projects.txt",
     contentType: /text\/plain/i,
     expectedContent: [/# Projects/i, /Echoes of the missing cat/i],

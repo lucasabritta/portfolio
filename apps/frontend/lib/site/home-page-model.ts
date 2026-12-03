@@ -1,4 +1,4 @@
-import { buildPhoneHref, type ResumeData } from "@portfolio/resume-content";
+import { type ResumeData } from "@portfolio/resume-content";
 
 import { buildHomeMarketing, HOME_RESUME_ANCHOR_ID, type HomeMarketingBlocks } from "./home-site";
 
@@ -9,8 +9,6 @@ export type HomeResumeSectionData = {
   projects: ResumeData["personalProjects"];
   contact: {
     location: ResumeData["location"];
-    phone: ResumeData["phone"];
-    phoneHref: string;
     email: ResumeData["email"];
     linkedin: ResumeData["linkedin"];
   };
@@ -37,8 +35,6 @@ export function buildHomePageModel(resume: ResumeData): HomePageModel {
       projects: resume.personalProjects,
       contact: {
         location: resume.location,
-        phone: resume.phone,
-        phoneHref: buildPhoneHref(resume.phone),
         email: resume.email,
         linkedin: resume.linkedin,
       },

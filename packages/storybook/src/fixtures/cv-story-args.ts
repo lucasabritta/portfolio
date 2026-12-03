@@ -13,8 +13,6 @@ const SYNTH_NAME = "Jane Doe";
 const SYNTH_ROLE = "Senior Engineer";
 const SYNTH_SUMMARY = "Product-minded engineer focused on reliability and user impact.";
 const SYNTH_LOCATION = "Remote";
-const SYNTH_PHONE = "+1 555 0100";
-const SYNTH_PHONE_HREF = "tel:+15550100";
 const SYNTH_EMAIL = "jane.doe@example.com";
 export const SYNTH_LINKEDIN = "https://www.linkedin.com/in/example";
 
@@ -69,8 +67,6 @@ export type PortfolioHeroStoryArgs = {
   role: string;
   summary: string;
   location: string;
-  phone: string;
-  phoneHref: string;
   email: string;
   links: readonly PresentationContactLink[];
 };
@@ -83,8 +79,6 @@ export function portfolioHeroArgs(
     role: SYNTH_ROLE,
     summary: SYNTH_SUMMARY,
     location: SYNTH_LOCATION,
-    phone: SYNTH_PHONE,
-    phoneHref: SYNTH_PHONE_HREF,
     email: SYNTH_EMAIL,
     links: SYNTH_LINKS,
     ...overrides,
@@ -105,8 +99,6 @@ export function portfolioHeroEmptyArgs(): PortfolioHeroStoryArgs {
     role: "",
     summary: "",
     location: "",
-    phone: "",
-    phoneHref: "tel:",
     email: "",
     links: [],
   });
@@ -205,16 +197,12 @@ export function projectsSectionLongContentArgs() {
 export function contactSectionArgs(
   overrides: Partial<{
     location: string;
-    phone: string;
-    phoneHref: string;
     email: string;
     linkedin: string;
   }> = {},
 ) {
   return {
     location: SYNTH_LOCATION,
-    phone: SYNTH_PHONE,
-    phoneHref: SYNTH_PHONE_HREF,
     email: SYNTH_EMAIL,
     linkedin: SYNTH_LINKEDIN,
     ...overrides,
@@ -224,8 +212,6 @@ export function contactSectionArgs(
 export function contactSectionEmptyArgs() {
   return contactSectionArgs({
     location: "",
-    phone: "",
-    phoneHref: "tel:",
     email: "",
     linkedin: "",
   });
@@ -234,8 +220,6 @@ export function contactSectionEmptyArgs() {
 export function contactSectionLongContentArgs() {
   return contactSectionArgs({
     location: `${SYNTH_LOCATION}${LONG}`,
-    phone: SYNTH_PHONE,
-    phoneHref: SYNTH_PHONE_HREF,
     email: `${SYNTH_EMAIL}${LONG}`,
     linkedin: SYNTH_LINKEDIN,
   });
@@ -247,8 +231,6 @@ export function homePageArgs(overrides: Partial<HomePageProps> = {}): HomePagePr
     role: SYNTH_ROLE,
     summary: SYNTH_SUMMARY,
     location: SYNTH_LOCATION,
-    phone: SYNTH_PHONE,
-    phoneHref: SYNTH_PHONE_HREF,
     email: SYNTH_EMAIL,
     linkedin: SYNTH_LINKEDIN,
     contactLinks: SYNTH_LINKS,
@@ -262,7 +244,6 @@ export function homePageArgs(overrides: Partial<HomePageProps> = {}): HomePagePr
 
 /** Exported for interaction tests (synthetic copy, not real résumé data). */
 export const storyFixtureName = SYNTH_NAME;
-export const storyFixturePhone = SYNTH_PHONE;
 export const storyFixtureEmail = SYNTH_EMAIL;
 export const storyFixtureCert = SYNTH_CERTS[0];
 export const storyFixtureEducationInstitution = SYNTH_EDU[0].institution;

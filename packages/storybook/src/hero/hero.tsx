@@ -16,23 +16,11 @@ export type PortfolioHeroProps = {
   role: string;
   summary: string;
   location: string;
-  phone: string;
-  phoneHref: string;
   email: string;
   links: readonly PresentationContactLink[];
 };
 
-export function PortfolioHero({
-  name,
-  role,
-  summary,
-  location,
-  phone,
-  phoneHref,
-  email,
-  links,
-}: PortfolioHeroProps) {
-  const phoneTrim = phone.trim();
+export function PortfolioHero({ name, role, summary, location, email, links }: PortfolioHeroProps) {
   const emailTrim = email.trim();
   const locationTrim = location.trim();
 
@@ -51,13 +39,6 @@ export function PortfolioHero({
         <span aria-label={locationTrim ? undefined : "Location not provided"}>
           {locationTrim ? locationTrim : "—"}
         </span>
-        {phoneTrim ? (
-          <ActionLink variant="inlineNeutral" href={phoneHref}>
-            {phoneTrim}
-          </ActionLink>
-        ) : (
-          <span aria-label="Phone not provided">—</span>
-        )}
         {emailTrim ? (
           <ActionLink variant="inlineNeutral" href={`mailto:${emailTrim}`}>
             {emailTrim}

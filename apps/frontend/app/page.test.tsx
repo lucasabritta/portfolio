@@ -4,7 +4,7 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { buildPhoneHref, resumeData } from "@portfolio/resume-content";
+import { resumeData } from "@portfolio/resume-content";
 
 import Home from "./page";
 
@@ -16,8 +16,9 @@ describe("Home page", () => {
   it("renders résumé copy from resumeData", () => {
     render(<Home />);
     expect(screen.getAllByText(resumeData.name).length).toBeGreaterThan(0);
-    const phoneLinks = screen.getAllByRole("link", { name: resumeData.phone });
-    expect(phoneLinks[0]).toHaveAttribute("href", buildPhoneHref(resumeData.phone));
+    const emailLinks = screen.getAllByRole("link", { name: resumeData.email });
+    expect(emailLinks[0]).toHaveAttribute("href", `mailto:${resumeData.email}`);
+    expect(document.querySelector('a[href^="tel:"]')).toBeNull();
   });
 
   it("keeps page shell and section composition in frontend", () => {

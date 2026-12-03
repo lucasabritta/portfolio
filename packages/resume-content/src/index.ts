@@ -13,7 +13,6 @@ export const resumeData = {
   workHistory: [...resumeWorkHistory],
 } satisfies ResumeData;
 
-export { buildPhoneHref } from "./contact";
 export { GOOGLE_PLAY_HOST, PROJECT_URLS } from "./project-urls";
 export { buildWorkEntryStableKey } from "./work-entry-stable-key";
 
