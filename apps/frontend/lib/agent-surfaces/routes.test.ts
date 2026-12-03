@@ -7,6 +7,7 @@ import { resumeData } from "@portfolio/resume-content";
 
 import robots from "../../app/robots";
 import sitemap from "../../app/sitemap";
+import { GET as llmsFullGET } from "../../app/llms-full.txt/route";
 import { GET as llmsGET } from "../../app/llms.txt/route";
 import { GET as projectsGET } from "../../app/projects.txt/route";
 import { GET as resumeGET } from "../../app/resume.txt/route";
@@ -26,6 +27,24 @@ describe("agent text routes", () => {
     expect(text).toContain(`# ${resumeData.name}`);
     expect(text).toContain("https://portfolio.example/resume.txt");
     expect(text).toContain("https://portfolio.example/projects.txt");
+  });
+
+  it("returns llms-full.txt with the full résumé and projects", async () => {
+    const response = llmsFullGET();
+    const text = await response.text();
+
+    expect(response.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+    expect(text).toContain("## Work History");
+    expect(text).toContain("Echoes of the missing cat");
+  });
+
+  it.each([
+    ["/llms.txt", llmsGET],
+    ["/llms-full.txt", llmsFullGET],
+    ["/resume.txt", resumeGET],
+    ["/projects.txt", projectsGET],
+  ] as const)("keeps %s out of search indexes", (_path, get) => {
+    expect(get().headers.get("x-robots-tag")).toBe("noindex");
   });
 
   it("returns a plain text resume", async () => {

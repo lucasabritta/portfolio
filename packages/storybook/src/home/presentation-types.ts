@@ -32,9 +32,6 @@ export type HomePageProps = {
   role: string;
   summary: string;
   location: string;
-  phone: string;
-  /** Precomputed `tel:` href (computed by the Next app in `apps/frontend`). */
-  phoneHref: string;
   email: string;
   linkedin: string;
   contactLinks: readonly PresentationContactLink[];

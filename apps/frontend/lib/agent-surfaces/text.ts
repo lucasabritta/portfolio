@@ -2,7 +2,7 @@ import type { ResumeData } from "@portfolio/resume-content";
 import type { BuildPageViewProps } from "@portfolio/storybook/build-page";
 import type { ProjectsPageViewProps } from "@portfolio/storybook/projects-page";
 
-import type { SiteChromeStaticProps } from "@/lib/site/site-chrome-props";
+import { siteProfile } from "@/lib/site/site-profile";
 
 type Link = {
   label: string;
@@ -30,7 +30,6 @@ export function buildResumeText(resume: ResumeData): string {
     resume.role,
     resume.location,
     resume.email,
-    resume.phone,
     resume.linkedin,
     "",
     "## Summary",
@@ -109,55 +108,97 @@ export function buildProjectsText(projects: ProjectsPageViewProps): string {
   return lines.join("\n");
 }
 
-export function buildLlmsText({
-  origin,
-  resume,
-  projects,
-  build,
-  siteChrome,
-}: {
+export function buildArchitectureText(build: BuildPageViewProps): string {
+  const lines = [
+    `# ${build.title}`,
+    "",
+    build.lead,
+    ...build.sections.flatMap((section) => ["", `## ${section.heading}`, section.body]),
+  ];
+
+  return lines.join("\n");
+}
+
+type LlmsInput = {
   origin: string;
   resume: ResumeData;
   projects: ProjectsPageViewProps;
   build: BuildPageViewProps;
-  siteChrome: SiteChromeStaticProps;
-}): string {
+};
+
+function dedupeByHref(links: ReadonlyArray<Link>): Link[] {
+  const seen = new Set<string>();
+  return links.filter((link) => {
+    if (seen.has(link.href)) {
+      return false;
+    }
+    seen.add(link.href);
+    return true;
+  });
+}
+
+/**
+ * `/llms.txt` index following https://llmstxt.org: H1, blockquote summary, short context,
+ * then H2 link lists. The `## Optional` section holds links agents can skip for brevity.
+ */
+export function buildLlmsText({ origin, resume, projects, build }: LlmsInput): string {
   const primaryPages: Link[] = [
-    { label: "Home", href: "/", description: "Portfolio home and resume overview." },
+    { label: "Home", href: "/", description: "Portfolio home and résumé overview." },
     { label: "Projects", href: "/projects", description: projects.introLead },
-    { label: "Site architecture", href: "/site-architecture", description: build.lead },
   ];
 
   const textPages: Link[] = [
-    { label: "Resume text", href: "/resume.txt", description: "Full text resume/CV." },
+    { label: "Resume text", href: "/resume.txt", description: "Full résumé/CV as Markdown." },
     { label: "Projects text", href: "/projects.txt", description: "Project summaries and links." },
+    {
+      label: "Full context",
+      href: "/llms-full.txt",
+      description: "This index plus the full résumé, projects, and site architecture in one file.",
+    },
   ];
 
-  const contactLinks: Link[] = [
+  const contactLinks = dedupeByHref([
     { label: "Email", href: `mailto:${resume.email}` },
     { label: "LinkedIn", href: resume.linkedin },
-    ...resume.contactLinks.filter((link) => link.href !== resume.linkedin),
+    ...resume.contactLinks,
+  ]);
+
+  const optionalLinks: Link[] = [
+    { label: "Site architecture", href: "/site-architecture", description: build.lead },
+    { label: "GitHub", href: siteProfile.githubProfileUrl, description: "Source code and repos." },
   ];
 
   const lines = [
     `# ${resume.name}`,
     "",
-    `> ${resume.role} portfolio and CV. ${resume.summary}`,
+    `> ${resume.summary}`,
     "",
-    "This site has machine-readable text endpoints for AI agents and crawlers. Prefer the text endpoints below for concise structured content, and use the canonical pages for the visual website.",
+    `${resume.role}, based in ${resume.location}.`,
     "",
-    "## Primary Pages",
+    "Prefer the Markdown text endpoints below for structured content; the pages are the visual website.",
+    "",
+    "## Pages",
     ...primaryPages.map((link) => linkLine(link, origin)),
     "",
-    "## Agent Text Endpoints",
+    "## Text endpoints",
     ...textPages.map((link) => linkLine(link, origin)),
     "",
     "## Contact",
     ...contactLinks.map((link) => linkLine(link, origin)),
     "",
-    "## Navigation",
-    ...siteChrome.navItems.map((item) => linkLine(item, origin)),
+    "## Optional",
+    ...optionalLinks.map((link) => linkLine(link, origin)),
   ];
 
   return lines.join("\n");
+}
+
+/** `/llms-full.txt`: the index followed by every text surface, so one fetch has full context. */
+export function buildLlmsFullText(input: LlmsInput): string {
+  return [
+    buildLlmsText(input),
+    buildResumeText(input.resume),
+    buildProjectsText(input.projects),
+    buildArchitectureText(input.build),
+  ].join("\n\n---\n\n");
 }

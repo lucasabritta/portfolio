@@ -40,13 +40,7 @@ function HomePageStory(props: HomePageProps) {
           <EducationSection education={props.education} />
           <CertificationsSection certifications={props.certifications} />
           <ProjectsSection projects={props.personalProjects} />
-          <ContactSection
-            location={props.location}
-            phone={props.phone}
-            phoneHref={props.phoneHref}
-            email={props.email}
-            linkedin={props.linkedin}
-          />
+          <ContactSection location={props.location} email={props.email} linkedin={props.linkedin} />
         </div>
       </HomePageShell>
     </>

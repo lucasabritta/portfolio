@@ -4,21 +4,11 @@ import styles from "./contact-section.module.css";
 
 export type ContactSectionProps = {
   location: string;
-  phone: string;
-  /** Precomputed `tel:` href (computed by the Next app in `apps/frontend`). */
-  phoneHref: string;
   email: string;
   linkedin: string;
 };
 
-export function ContactSection({
-  location,
-  phone,
-  phoneHref,
-  email,
-  linkedin,
-}: ContactSectionProps) {
-  const phoneTrim = phone.trim();
+export function ContactSection({ location, email, linkedin }: ContactSectionProps) {
   const emailTrim = email.trim();
   const linkedinTrim = linkedin.trim();
 
@@ -28,15 +18,6 @@ export function ContactSection({
       <Card as="div" className={styles.contactShell} radius="lg" padding="comfortable">
         <p className={styles.contactLocation}>Based in {location.trim() ? location.trim() : "—"}</p>
         <ul className={styles.contactLinks}>
-          <li>
-            {phoneTrim ? (
-              <ActionLink variant="inlineAccent" href={phoneHref}>
-                {phoneTrim}
-              </ActionLink>
-            ) : (
-              <span aria-label="Phone not provided">—</span>
-            )}
-          </li>
           <li>
             {emailTrim ? (
               <ActionLink variant="inlineAccent" href={`mailto:${emailTrim}`}>

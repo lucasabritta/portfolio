@@ -3,7 +3,7 @@ import { expect, within } from "storybook/test";
 
 export const linkInlineNeutralPlay: StoryPlayFn = async ({ canvasElement }) => {
   const canvas = within(canvasElement);
-  const link = canvas.getByRole("link", { name: /phone number/i });
+  const link = canvas.getByRole("link", { name: /inline link/i });
   link.focus();
   expect(link).toHaveFocus();
 };

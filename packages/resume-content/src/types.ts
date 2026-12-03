@@ -29,7 +29,6 @@ export type ResumeData = {
   name: string;
   role: string;
   location: string;
-  phone: string;
   email: string;
   linkedin: string;
   summary: string;

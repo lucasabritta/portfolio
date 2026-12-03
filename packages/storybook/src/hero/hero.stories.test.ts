@@ -1,14 +1,13 @@
 import type { StoryPlayFn } from "@ui/storybook-play-types";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, within } from "storybook/test";
 
-import { storyFixtureEmail, storyFixturePhone } from "@ui/fixtures/cv-story-args";
+import { storyFixtureEmail } from "@ui/fixtures/cv-story-args";
 
 export const portfolioHeroDefaultPlay: StoryPlayFn = async ({ canvasElement }) => {
   const canvas = within(canvasElement);
-  canvas.getByRole("link", { name: storyFixturePhone }).focus();
-  expect(canvas.getByRole("link", { name: storyFixturePhone })).toHaveFocus();
-  await userEvent.tab();
+  canvas.getByRole("link", { name: storyFixtureEmail }).focus();
   expect(canvas.getByRole("link", { name: storyFixtureEmail })).toHaveFocus();
+  expect(canvasElement.querySelector('a[href^="tel:"]')).toBeNull();
   const linkedin = canvas.getByRole("link", { name: /LinkedIn/i });
   expect(linkedin.querySelector("svg")).toBeTruthy();
 };
@@ -19,21 +18,18 @@ export const portfolioHeroEmptyPlay: StoryPlayFn = async ({ canvasElement }) => 
   expect(canvas.getByLabelText("Name not provided")).toBeInTheDocument();
   expect(canvas.getByLabelText("Summary not provided")).toBeInTheDocument();
   expect(canvas.getByLabelText("Location not provided")).toBeInTheDocument();
-  expect(canvas.getByLabelText("Phone not provided")).toBeInTheDocument();
   expect(canvas.getByLabelText("Email not provided")).toBeInTheDocument();
   expect(canvas.queryByRole("link", { name: /download cv/i })).toBeNull();
 };
 
 export const portfolioHeroLongContentPlay: StoryPlayFn = async ({ canvasElement }) => {
   const canvas = within(canvasElement);
-  canvas.getByRole("link", { name: storyFixturePhone }).focus();
-  await userEvent.tab();
+  canvas.getByRole("link", { name: storyFixtureEmail }).focus();
   expect(canvas.getByRole("link", { name: storyFixtureEmail })).toHaveFocus();
 };
 
 export const portfolioHeroNarrowViewportPlay: StoryPlayFn = async ({ canvasElement }) => {
   const canvas = within(canvasElement);
-  canvas.getByRole("link", { name: storyFixturePhone }).focus();
-  await userEvent.tab();
+  canvas.getByRole("link", { name: storyFixtureEmail }).focus();
   expect(canvas.getByRole("link", { name: storyFixtureEmail })).toHaveFocus();
 };

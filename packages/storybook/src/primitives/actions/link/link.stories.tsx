@@ -36,7 +36,7 @@ type Story = StoryObj<typeof meta>;
 export const InlineNeutral: Story = {
   args: {
     variant: "inlineNeutral",
-    children: "Phone number",
+    children: "Inline link",
   },
   decorators: [
     (Story) => (
