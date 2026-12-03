@@ -9,6 +9,9 @@ export const SITE_NAME = resumeData.name;
 
 export const SITE_DEFAULT_TITLE = `${resumeData.name} | ${resumeData.role}`;
 
+export const SITE_SOCIAL_DESCRIPTION =
+  "Senior Software Engineer and Tech Lead in Spain: startup engineering, reliability, and delivery from seed to scale.";
+
 export const SITE_DEFAULT_DESCRIPTION =
   "Lucas Abritta is a Senior Software Engineer and Tech Lead in Spain: startup engineering, platform reliability, and hands-on delivery from seed to scale.";
 
@@ -54,13 +57,13 @@ export function buildRootMetadata(): Metadata {
     openGraph: {
       ...PROFILE_OPEN_GRAPH,
       title: SITE_DEFAULT_TITLE,
-      description: SITE_DEFAULT_DESCRIPTION,
+      description: SITE_SOCIAL_DESCRIPTION,
       url: "/",
     },
     twitter: {
       card: "summary_large_image",
       title: SITE_DEFAULT_TITLE,
-      description: SITE_DEFAULT_DESCRIPTION,
+      description: SITE_SOCIAL_DESCRIPTION,
     },
     robots: indexable
       ? { index: true, follow: true }
@@ -74,6 +77,8 @@ type PageMetadataInput = {
   /** Short page title; the root template appends the site name. */
   title: string;
   description: string;
+  /** Shorter (≤125 chars) text for Open Graph / X cards, which truncate long descriptions. */
+  socialDescription?: string;
   /** Use the title verbatim (skip the root template), e.g. for the home page. */
   absoluteTitle?: boolean;
 };
@@ -86,6 +91,7 @@ export function buildPageMetadata({
   path,
   title,
   description,
+  socialDescription = description,
   absoluteTitle = false,
 }: PageMetadataInput): Metadata {
   const resolvedTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
@@ -97,13 +103,13 @@ export function buildPageMetadata({
     openGraph: {
       ...PROFILE_OPEN_GRAPH,
       title: resolvedTitle,
-      description,
+      description: socialDescription,
       url: path,
     },
     twitter: {
       card: "summary_large_image",
       title: resolvedTitle,
-      description,
+      description: socialDescription,
     },
   };
 }
