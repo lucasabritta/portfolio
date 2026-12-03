@@ -24,15 +24,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  ...buildRootMetadata(),
-  icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "32x32" },
-    ],
-  },
-};
+export const metadata: Metadata = buildRootMetadata();
 
 const siteChrome = buildSiteChromeProps();
 

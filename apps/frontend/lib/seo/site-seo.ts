@@ -38,6 +38,18 @@ export function isProductionDeploy(): boolean {
   return process.env.VERCEL_ENV === "production";
 }
 
+/**
+ * Favicons and the apple-touch-icon. Setting `icons` explicitly disables Next's
+ * `app/apple-icon.png` file convention, so the Apple icon is listed here too.
+ */
+export const SITE_ICONS = {
+  icon: [
+    { url: "/icon.svg", type: "image/svg+xml" },
+    { url: "/favicon.ico", sizes: "32x32" },
+  ],
+  apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+} satisfies Metadata["icons"];
+
 export function buildRootMetadata(): Metadata {
   const indexable = isProductionDeploy();
 
@@ -53,6 +65,7 @@ export function buildRootMetadata(): Metadata {
     creator: resumeData.name,
     keywords: [resumeData.name, "Senior Software Engineer", "Tech Lead", ...resumeData.techStack],
     formatDetection: { telephone: false },
+    icons: SITE_ICONS,
     alternates: { types: TEXT_ALTERNATES },
     openGraph: {
       ...PROFILE_OPEN_GRAPH,
