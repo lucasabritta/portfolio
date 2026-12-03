@@ -41,5 +41,6 @@ jobs:
       - name: Build static Storybook for Next public/
         run: docker compose run --rm frontend sh -lc "node ../../tools/build-storybook-for-next.mjs"
 
+      # `CI` is not forwarded into the container by default; Playwright needs it for CI timeouts, retries, and a single worker.
       - name: Run Playwright e2e tests
-        run: docker compose run --rm frontend yarn --cwd ../../apps/e2e test:e2e
+        run: docker compose run --rm -e CI=true frontend yarn --cwd ../../apps/e2e test:e2e
