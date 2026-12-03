@@ -41,4 +41,6 @@ Durable decisions live as short ADRs under [`docs/adr/`](docs/adr/README.md). Re
 
 ## Other references
 
+- SEO, structured data, and agent text endpoints: `apps/frontend/lib/seo/` and `apps/frontend/lib/agent-surfaces/` ([ADR 0006](docs/adr/0006-seo-aeo-surfaces.md))
+
 - [`README.md`](README.md)
