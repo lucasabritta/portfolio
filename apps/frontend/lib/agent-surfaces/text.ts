@@ -2,6 +2,7 @@ import type { ResumeData } from "@portfolio/resume-content";
 import type { BuildPageViewProps } from "@portfolio/storybook/build-page";
 import type { ProjectsPageViewProps } from "@portfolio/storybook/projects-page";
 
+import { buildAnswerLead, buildQuickFacts } from "@/lib/site/quick-facts";
 import { siteProfile } from "@/lib/site/site-profile";
 
 type Link = {
@@ -173,9 +174,12 @@ export function buildLlmsText({ origin, resume, projects, build }: LlmsInput): s
     "",
     `> ${resume.summary}`,
     "",
-    `${resume.role}, based in ${resume.location}.`,
+    buildAnswerLead(resume),
     "",
     "Prefer the Markdown text endpoints below for structured content; the pages are the visual website.",
+    "",
+    "## Quick facts",
+    ...buildQuickFacts(resume).map((fact) => `- ${fact.label}: ${fact.value}`),
     "",
     "## Pages",
     ...primaryPages.map((link) => linkLine(link, origin)),

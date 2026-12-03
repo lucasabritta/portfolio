@@ -12,6 +12,8 @@ export type CredibilityItem = {
 export type HomeLeadHeroProps = {
   name: string;
   roleEyebrow: string;
+  /** One-sentence factual answer ("X is a … based in …") rendered right under the `<h1>`. */
+  answerLead?: string;
   positioningLead: string;
   proofPoints: readonly [string, string, string];
   /** In-page anchor for the contact section (e.g. `#contact-heading`). */

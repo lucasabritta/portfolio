@@ -225,6 +225,28 @@ export function contactSectionLongContentArgs() {
   });
 }
 
+const SYNTH_QUICK_FACTS = [
+  { label: "Current role", value: "Staff Engineer at Example Corp" },
+  { label: "Based in", value: SYNTH_LOCATION },
+  { label: "Focus", value: "Reliability, delivery, and developer experience" },
+  { label: "Email", value: SYNTH_EMAIL, href: `mailto:${SYNTH_EMAIL}` },
+  { label: "LinkedIn", value: "linkedin.com/in/example", href: SYNTH_LINKEDIN },
+] as const;
+
+export function quickFactsArgs() {
+  return { facts: SYNTH_QUICK_FACTS };
+}
+
+export function quickFactsEmptyArgs() {
+  return { facts: [] };
+}
+
+export function quickFactsLongContentArgs() {
+  return {
+    facts: SYNTH_QUICK_FACTS.map((fact) => ({ ...fact, value: `${fact.value}${LONG}` })),
+  };
+}
+
 export function homePageArgs(overrides: Partial<HomePageProps> = {}): HomePageProps {
   return {
     name: SYNTH_NAME,
@@ -245,6 +267,7 @@ export function homePageArgs(overrides: Partial<HomePageProps> = {}): HomePagePr
 /** Exported for interaction tests (synthetic copy, not real résumé data). */
 export const storyFixtureName = SYNTH_NAME;
 export const storyFixtureEmail = SYNTH_EMAIL;
+export const storyFixtureQuickFactCount = SYNTH_QUICK_FACTS.length;
 export const storyFixtureCert = SYNTH_CERTS[0];
 export const storyFixtureEducationInstitution = SYNTH_EDU[0].institution;
 export const storyFixtureWorkCompany = SYNTH_WORK[0].company;

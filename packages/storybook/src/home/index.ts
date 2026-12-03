@@ -15,6 +15,8 @@ export type {
   PresentationPersonalProject,
   PresentationWorkEntry,
 } from "./presentation-types";
+export { QuickFacts } from "./quick-facts/quick-facts";
+export type { QuickFact, QuickFactsProps } from "./quick-facts/quick-facts";
 export { ProjectsSection } from "./projects-section/projects-section";
 export type { ProjectsSectionProps } from "./projects-section/projects-section";
 export { presentationWorkEntryKey } from "./work-entry-key";

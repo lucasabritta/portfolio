@@ -16,6 +16,7 @@ import {
   HomePageShell,
   HomeResumeAnchor,
   ProjectsSection,
+  QuickFacts,
 } from "@portfolio/storybook/home";
 
 import { usePreservedHrefDecorator } from "@/lib/analytics/use-preserve-internal-href";
@@ -61,6 +62,7 @@ export function HomePageView({ model }: { model: HomePageModel }): ReactNode {
       <BuildStorybookTeaser {...marketingWithParams.buildTeaser} />
       <CondensedCvPreview {...marketingWithParams.condensedCv} />
       <HomeResumeAnchor id={resume.anchorId}>
+        <QuickFacts facts={resume.quickFacts} />
         <EducationSection education={resume.education} />
         <CertificationsSection certifications={resume.certifications} />
         <ProjectsSection projects={resume.projects} />

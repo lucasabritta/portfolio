@@ -1,9 +1,13 @@
+import type { QuickFact } from "@portfolio/storybook/home";
+
 import { type ResumeData } from "@portfolio/resume-content";
 
+import { buildQuickFacts } from "./quick-facts";
 import { buildHomeMarketing, HOME_RESUME_ANCHOR_ID, type HomeMarketingBlocks } from "./home-site";
 
 export type HomeResumeSectionData = {
   anchorId: string;
+  quickFacts: QuickFact[];
   education: ResumeData["education"];
   certifications: ResumeData["certifications"];
   projects: ResumeData["personalProjects"];
@@ -30,6 +34,7 @@ export function buildHomePageModel(resume: ResumeData): HomePageModel {
     marketing: buildHomeMarketing(resume),
     resume: {
       anchorId: HOME_RESUME_ANCHOR_ID,
+      quickFacts: buildQuickFacts(resume),
       education: resume.education,
       certifications: resume.certifications,
       projects: resume.personalProjects,

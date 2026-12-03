@@ -6,6 +6,7 @@ import styles from "./home-lead-hero.module.css";
 export function HomeLeadHero({
   name,
   roleEyebrow,
+  answerLead,
   positioningLead,
   proofPoints,
   contactHref,
@@ -41,6 +42,7 @@ export function HomeLeadHero({
         ) : null}
         <HeroRole>{roleEyebrow}</HeroRole>
         <HeroName>{name}</HeroName>
+        {answerLead ? <p className={styles.answerLead}>{answerLead}</p> : null}
         <p className={styles.positioning}>{positioningLead}</p>
         <div className={styles.ctaRow}>
           <ActionButton variant="primary" href={projectsHref}>
