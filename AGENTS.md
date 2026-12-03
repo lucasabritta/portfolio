@@ -9,7 +9,6 @@ Open only the document that matches the task.
 3. [`docs/agents/cursor-mcp.md`](docs/agents/cursor-mcp.md) - Cursor MCP (Vercel and user-level config)
 4. [`docs/agents/agent-workflow.md`](docs/agents/agent-workflow.md) - how to use rules, skills, and validation
 5. [`docs/agents/storybook-ui.md`](docs/agents/storybook-ui.md) - shared DOM UI in `packages/storybook` (`@portfolio/storybook`), fixtures, Vitest + `@storybook/addon-vitest`, Docker/CI parity
-6. [`docs/agents/portfolio-site-revamp-plan.md`](docs/agents/portfolio-site-revamp-plan.md) - **product / IA revamp** plan: Phases 1–4 and **revamp v1 success criteria** are shipped; use for v2 backlog or deeper visual polish
 
 ## Rules
 
